@@ -21,9 +21,49 @@
   // Shades of his TRADERMADE teal: the guide's progress glyph, one per step, and the ledger.
   var TEAL = ["#34d4d8", "#249094", "#5fe0e3", "#9eeef0", "#1d6f72", "#7fe6e8", "#2fb3b7", "#c4f5f6"];
 
-  // Anyone without a GitHub picture gets the ring and the cyan dot his site uses as its icon. No
-  // initials are guessed from a name.
-  function ringAvatar() {
+  // What this home keeps on a device, and the visitor's answer. His site and this record share one address, so
+  // they share one storage. His site's cookie (bottom left of every page there) lists everything kept under
+  // "tmadealex-", these pages' two items included, and lets a visitor ask the home not to remember: the one word
+  // "no" under "tmadealex-remember". A browser's Global Privacy Control signal counts as the same answer.
+  // These pages read that answer too, here, before the kit starts: everything under the prefix is cleared (with
+  // the signal, the answer as well), and for this page the browser's storage refuses to keep anything, as a
+  // private window's can. The kit is written for that: it keeps nothing, and its welcome does not open by itself.
+  var PREFIX = "tmadealex-";
+  var ANSWER = "tmadealex-remember";
+  var SIGNAL = navigator.globalPrivacyControl === true;
+  var NO = SIGNAL;
+  var LOOK = null;
+  try {
+    NO = SIGNAL || localStorage.getItem(ANSWER) === "no";
+    if (NO) {
+      for (var n = localStorage.length - 1; n >= 0; n--) {
+        var kept = localStorage.key(n);
+        if (kept && kept.indexOf(PREFIX) === 0 && (SIGNAL || kept !== ANSWER)) localStorage.removeItem(kept);
+      }
+    } else {
+      // The look a visitor chose on his site ("night" or "morning"), so they arrive here in the same one. It is
+      // only read, and only as where to begin: it does not count as a choice made here, so this record's own
+      // welcome still opens on a first visit, whether or not his site's welcome has been seen.
+      LOOK = localStorage.getItem("tmadealex-look");
+    }
+  } catch (e) {}
+  if (NO) {
+    document.documentElement.setAttribute("data-remember", "no");
+    try {
+      Storage.prototype.setItem = function () {
+        throw new Error("This home was asked not to remember.");
+      };
+    } catch (e) {}
+    LOOK = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "morning" : "night";
+  }
+
+  // The tile for a person, in this home's own shape: a circle. TMade Alex's tile is the two-line drawing of his
+  // own name with a clear ground, white letters by night and deep teal by morning. Christopher's is his own
+  // GitHub profile picture, a copy kept in these pages. org.css lays both in, so the picture drawn here for
+  // either of them is empty. Anyone else gets the ring and the cyan dot. No initials are guessed from a name,
+  // and nothing is asked of another website.
+  function ringAvatar(initials, c1, c2, name) {
+    if (name === "TMade Alex" || name === "Christopher") return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"></svg>';
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
       '<circle cx="16" cy="16" r="16" fill="#0c1719"/>' +
@@ -49,16 +89,16 @@
       welcomePlaceholder: "A few words of welcome from TMade Alex belong here, if he would like to write them. The space is left empty on purpose.",
     },
 
-    // His site keeps the look a visitor chose under "tmadealex-look" ("night" or "morning"), on this
-    // same origin. Reading it once means a visitor who chose morning there arrives in morning here.
-    // Nothing of his site's is written or removed.
-    storage: { key: "tmadealex-astrolog", legacy: { light: "tmadealex-look" } },
+    // What these pages keep is under this one name (and its ":visits"). His site's look is read above, as where
+    // to begin, and nothing of his site's is written. It is no longer handed to the kit as an earlier choice: the
+    // kit took that to mean the welcome had already been seen, so his site's welcome hid this one.
+    storage: { key: "tmadealex-astrolog" },
 
     modes: [
       { id: "night", name: "Night", note: "His near-black teal ground, lit in TRADERMADE cyan. The first look.", swatch: ["#0c1719", "#5fe0e3"], dark: true },
       { id: "morning", name: "Morning", note: "The same colours in daylight: a misty teal, inked in deep teal.", swatch: ["#c2e6e7", "#1b6265"], calm: true },
     ],
-    defaultMode: "night",
+    defaultMode: LOOK === "morning" ? "morning" : "night",
 
     // Reading mode: one tap for Morning, nothing moving, more contrast and a comfortable line length.
     reading: { light: "morning" },
@@ -89,7 +129,9 @@
 
     wedges: TEAL,
 
-    // No Gravatar for anyone (no domain listed), and no personal email is ever hashed into a page.
+    // No Gravatar for anyone (no domain listed), and no personal email is ever hashed into a page. Nobody here
+    // has a `github` handle either: with one, the kit would ask GitHub for the picture. A person's picture is a
+    // copy kept in these pages (astro/public/assets/people/), laid into their tile by org.css.
     avatar: { shape: "circle", roleDomains: [], svg: ringAvatar },
 
     // No donate page and no pledge: giving is his decision, and no helper supplies an address.
@@ -218,8 +260,8 @@
         text: "Behind each page, a few made-up candles drift: an illustration, never market data. Choose how much moves, how large the text is, and whether you'd like more contrast for reading.",
       },
       people: {
-        text: "Every entry says who did the work. So far that is the member of his community who set the home up, with Alfred, an AI helper. When TMade Alex or anyone he invites makes a change, they're credited the way they choose.",
-        fine: "Nobody's photo or email is used here: anyone without a GitHub picture gets the ring and the dot.",
+        text: "This home is TMade Alex's. Every entry says who did the work: so far that is the member of his community who set the home up and looks after it, with Alfred, an AI helper. When TMade Alex or anyone he invites makes a change, they're credited the way they choose.",
+        fine: "TMade Alex's tile is a drawing of his own name. Christopher's is his own GitHub profile picture, a copy kept in these pages. Anyone without a picture gets the ring and the dot.",
       },
     },
     guideFinale: "You've seen every part. Pull up, and welcome.",

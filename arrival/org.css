@@ -143,3 +143,31 @@ h3 {
 .arr-plat:not(.is-soon) .arr-plat-link.is-off {
   display: none;
 }
+
+
+/* TMade Alex's tile, wherever the kit draws a person: the two-line drawing of his own name with a clear ground,
+   as it was drawn, on the page's own ground inside a thin ring. White letters by night, deep teal by morning.
+   The picture the kit would draw for him is empty (org.js), so only the drawing shows. */
+arrival-avatar[name="TMade Alex"] {
+  border-radius: 50%;
+  background: url("../assets/marks/tmade-alex-two-lines-clear-on-dark.svg") center / 80% no-repeat;
+  box-shadow: inset 0 0 0 1px var(--mid);
+}
+[data-theme="morning"] arrival-avatar[name="TMade Alex"] {
+  background-image: url("../assets/marks/tmade-alex-two-lines-clear-on-light.svg");
+}
+arrival-avatar[name="TMade Alex"] .arr-avatar-img {
+  opacity: 0;
+}
+
+/* Christopher's tile, wherever the kit draws a person: his own GitHub profile picture, a copy kept in these
+   pages (assets/people/christopher.jpg: fetched once from his profile on 12 December 2026 and made small; used
+   at his own word of that day). Nothing is asked of another website. The picture the kit would draw for him is
+   empty (org.js), so only the copy shows. */
+arrival-avatar[name="Christopher"] {
+  border-radius: 50%;
+  background: url("../assets/people/christopher.jpg") center / cover no-repeat;
+}
+arrival-avatar[name="Christopher"] .arr-avatar-img {
+  opacity: 0;
+}
