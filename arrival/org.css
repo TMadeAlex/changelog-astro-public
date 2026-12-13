@@ -163,10 +163,17 @@ arrival-avatar[name="TMade Alex"] .arr-avatar-img {
 /* Christopher's tile, wherever the kit draws a person: his own GitHub profile picture, a copy kept in these
    pages (assets/people/christopher.jpg: fetched once from his profile on 12 December 2026 and made small; used
    at his own word of that day). Nothing is asked of another website. The picture the kit would draw for him is
-   empty (org.js), so only the copy shows. */
+   empty (org.js), so only the copy shows.
+   It wears the same thin ring as TMade Alex's tile (Christopher's word of 12 December 2026: "TMade ring can be
+   around my circle too"): the picture is a circle a fifth smaller, on the page's own ground, inside the ring, as
+   TMade Alex's drawing sits inside his. The padding is worked out from the tile's own size (--arr-avatar, which
+   the kit sets), so the ring sits the same at every size. */
 arrival-avatar[name="Christopher"] {
+  box-sizing: border-box;
+  padding: calc(var(--arr-avatar, 32px) * 0.1);
   border-radius: 50%;
-  background: url("../assets/people/christopher.jpg") center / cover no-repeat;
+  background: url("../assets/people/christopher.jpg") center / cover no-repeat content-box;
+  box-shadow: inset 0 0 0 1px var(--mid);
 }
 arrival-avatar[name="Christopher"] .arr-avatar-img {
   opacity: 0;
