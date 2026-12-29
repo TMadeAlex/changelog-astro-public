@@ -5,6 +5,8 @@
 
 *Everything done to TMade Alex's home on GitHub, in plain words, newest first.*
 
+It is still finding its fit with what TMade Alex is doing, and becomes TMade Alex's only if TMade Alex takes the keys.
+
 Unofficial: set up as a gift by a member of TMade Alex's community, so he can keep up with every change to his home. What stays
 here is TMade Alex's to decide.
 
